@@ -32,7 +32,7 @@ class TaskRemoteDataSourceImpl implements TaskRemoteDataSource {
   Future<void> updateTaskStatus(String taskId, TaskStatus taskStatus) async {
     final response = await client.patch(
       Uri.parse('$_baseUrl/$taskId'),
-      headers: {'Content-Type': 'application/json; charset=utf8'},
+      headers: {'Content-Type': 'application/json; charset=utf-8'},
       body: jsonEncode({'status': taskStatus.name}),
     );
     if (response.statusCode != 200) {
